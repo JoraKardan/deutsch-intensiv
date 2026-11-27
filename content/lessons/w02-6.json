@@ -31,9 +31,9 @@
     "title": "Auf dem Flohmarkt",
     "situation": "Sâmbătă după-amiaza, la Flohmarkt. Radu și Valy se opresc la taraba lui Herr Lorenzen, un vânzător în vârstă.",
     "speakers": {
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "L": { "name": "Herr Lorenzen", "voice": "de-DE-KlausNeural" }
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "L": { "name": "Herr Lorenzen", "voice": "eleven:Theodore" }
     },
     "lines": [
       { "id": "d1", "speaker": "V", "de": "Schau mal, Radu! Eine Lampe für unsere Wohnung.", "ro": "Ia uite, Radu! O lampă pentru locuința noastră.", "lit": "uită-te | (puțin) |  | o | lampă | pentru | a noastră | locuință" },

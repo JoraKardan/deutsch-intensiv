@@ -17,9 +17,9 @@
     "title": "Sonntag vor dem Haus",
     "situation": "Duminică, ora 9:30. Radu și Valy ies la plimbare și o întâlnesc pe doamna Jensen în fața blocului.",
     "speakers": {
-      "J": { "name": "Frau Jensen", "voice": "de-DE-GiselaNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "J": { "name": "Frau Jensen", "voice": "eleven:Koraly" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "J", "de": "Moin, Sie beiden! Heute scheint ja endlich die Sonne.", "ro": "Bună dimineața, amândurora! Azi, în sfârșit, e soare.", "lit": "bună | dvs. | amândoi | azi | strălucește | (doar) | în sfârșit | (art.) | soarele" },

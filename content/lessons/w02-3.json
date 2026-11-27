@@ -17,9 +17,9 @@
     "title": "In der Pause",
     "situation": "Pauza de dimineață la Fördewurst. Radu se uită la poze pe telefon. Vine Ole, un coleg tânăr. Mai târziu trece și Frau Hansen de la HR.",
     "speakers": {
-      "O": { "name": "Ole", "voice": "de-DE-KasperNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "H": { "name": "Frau Hansen", "voice": "de-DE-TanjaNeural" }
+      "O": { "name": "Ole", "voice": "eleven:Finn" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "H": { "name": "Frau Hansen", "voice": "eleven:Cassidy" }
     },
     "lines": [
       { "id": "d1", "speaker": "O", "de": "Moin, Radu! Was guckst du da?", "ro": "Salut, Radu! La ce te uiți acolo?", "lit": "bună |  | ce | te uiți | tu | acolo" },

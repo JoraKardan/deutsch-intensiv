@@ -17,9 +17,9 @@
     "title": "Ein Anruf aus Köln",
     "situation": "Duminică dimineața. Lena, fosta colegă din Köln, îl sună pe Radu. Mai târziu Valy se întoarce de la brutărie.",
     "speakers": {
-      "L": { "name": "Lena", "voice": "de-DE-KatjaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" }
+      "L": { "name": "Lena", "voice": "eleven:Angela" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" }
     },
     "lines": [
       { "id": "d1", "speaker": "L", "de": "Hallo Radu! Hier ist Lena aus Köln. Wie geht's dir im Norden?", "ro": "Salut, Radu! Sunt Lena, din Köln. Cum îți merge în nord?", "lit": "salut |  | aici | e |  | din |  | cum | merge-(asta) | ție | în (+art.) | nord" },

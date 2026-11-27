@@ -17,8 +17,8 @@
     "title": "Wo ist mein Schlüssel?",
     "situation": "Marți, ora 13:30. Radu și Valy pleacă spre tura de după-amiază, dar Radu nu-și găsește lucrurile.",
     "speakers": {
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" }
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" }
     },
     "lines": [
       { "id": "d1", "speaker": "A", "de": "Valy, wo ist mein Schlüssel? Ich finde ihn nicht!", "ro": "Valy, unde e cheia mea? N-o găsesc!", "lit": " | unde | e | al meu | cheie | eu | găsesc | pe el | nu" },

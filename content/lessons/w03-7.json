@@ -32,9 +32,9 @@
     "title": "Schietwetter",
     "situation": "Sâmbătă, ora 15. Radu a venit acasă de la tura suplimentară, ud de ploaie. Îl sună Ole în legătură cu concertul de diseară de la Volksbad.",
     "speakers": {
-      "O": { "name": "Ole", "voice": "de-DE-KasperNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" }
+      "O": { "name": "Ole", "voice": "eleven:Finn" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" }
     },
     "lines": [
       { "id": "d1", "speaker": "O", "de": "Moin, Radu! Na, bist du schon zu Hause?", "ro": "Salut, Radu! Ei, ești deja acasă?", "lit": "bună |  | ei | ești | tu | deja | la | casă" },

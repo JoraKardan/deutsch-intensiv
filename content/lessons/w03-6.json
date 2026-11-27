@@ -17,9 +17,9 @@
     "title": "An der Haltestelle",
     "situation": "Sâmbătă, ora 5:15, la stația de autobuz. Radu și Kasia merg la o tură suplimentară. Autobuzul întârzie.",
     "speakers": {
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "K": { "name": "Kasia", "voice": "de-DE-MajaNeural" },
-      "F": { "name": "Busfahrer", "voice": "de-DE-KlausNeural" }
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "K": { "name": "Kasia", "voice": "eleven:Tiffany" },
+      "F": { "name": "Busfahrer", "voice": "eleven:Theodore" }
     },
     "lines": [
       { "id": "d1", "speaker": "A", "de": "Moin, Kasia! Hast du heute auch Frühschicht?", "ro": "Salut, Kasia! Ai și tu tura de dimineață azi?", "lit": "bună |  | ai | tu | azi | și | dimineață-tură" },

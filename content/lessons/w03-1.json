@@ -35,9 +35,9 @@
     "title": "Die erste Wohnung",
     "situation": "Luni dimineața. Kasia vine la o cafea înainte de tura de după-amiază și vede pentru prima oară locuința lui Radu și Valy.",
     "speakers": {
-      "K": { "name": "Kasia", "voice": "de-DE-MajaNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "K": { "name": "Kasia", "voice": "eleven:Tiffany" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "K", "de": "Hallo! Oh, die Wohnung ist schön hell!", "ro": "Salut! O, locuința e frumos luminoasă!", "lit": "salut | o | (art.) | locuința | e | frumos | luminoasă" },

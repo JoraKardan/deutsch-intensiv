@@ -34,7 +34,7 @@ export interface Phrase {
 
 export interface Speaker {
   name: string
-  voice: string // vocea Azure (ex. "de-DE-KatjaNeural") sau macOS (ex. "Anna (Premium)")
+  voice: string // vocea ElevenLabs (ex. "eleven:Tom", vezi tools/eleven-voices.mjs), Azure (ex. "de-DE-KatjaNeural") sau macOS
 }
 
 export interface DialogLine {

@@ -17,9 +17,9 @@
     "title": "Mittag in der Kantine",
     "situation": "Pauza de prânz la cantina Fördewurst. Radu și Kasia stau la coadă. La tejghea e Frau Thomsen.",
     "speakers": {
-      "T": { "name": "Frau Thomsen", "voice": "de-DE-ElkeNeural" },
-      "K": { "name": "Kasia", "voice": "de-DE-MajaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "T": { "name": "Frau Thomsen", "voice": "eleven:Adeline" },
+      "K": { "name": "Kasia", "voice": "eleven:Tiffany" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "T", "de": "Moin! Was möchtet ihr?", "ro": "Bună! Ce doriți?", "lit": "bună | ce | ați vrea | voi" },

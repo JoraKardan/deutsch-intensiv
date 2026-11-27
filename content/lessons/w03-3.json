@@ -17,8 +17,8 @@
     "title": "Die Heizung ist kaputt",
     "situation": "Miercuri dimineața. În locuință e frig. Radu sună la Herr Clausen, de la administrația clădirii (Hausverwaltung).",
     "speakers": {
-      "C": { "name": "Herr Clausen", "voice": "de-DE-RalfNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "C": { "name": "Herr Clausen", "voice": "eleven:Theodore" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "C", "de": "Clausen, Hausverwaltung. Guten Morgen.", "ro": "Clausen, administrația clădirii. Bună dimineața.", "lit": " | casă-administrare | bună | dimineața" },

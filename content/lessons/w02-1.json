@@ -32,9 +32,9 @@
     "title": "In der Umkleide",
     "situation": "Prima zi la Fördewurst, ora 5:45. În vestiar, Radu îl cunoaște pe Jens, șeful de tură, și pe Kasia, o colegă din Polonia, nouă și ea.",
     "speakers": {
-      "J": { "name": "Jens", "voice": "de-DE-BerndNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "K": { "name": "Kasia", "voice": "de-DE-MajaNeural" }
+      "J": { "name": "Jens", "voice": "eleven:Brian" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "K": { "name": "Kasia", "voice": "eleven:Tiffany" }
     },
     "lines": [
       { "id": "d1", "speaker": "J", "de": "Moin. Du bist Radu, oder?", "ro": "Salut. Tu ești Radu, nu?", "lit": "bună | tu | ești |  | sau" },

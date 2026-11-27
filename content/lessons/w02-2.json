@@ -17,8 +17,8 @@
     "title": "Am Schichtplan",
     "situation": "După tură, Radu îl întreabă pe Jens, șeful de tură, despre planul turelor. Jens răspunde, ca de obicei, scurt.",
     "speakers": {
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "J": { "name": "Jens", "voice": "de-DE-BerndNeural" }
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "J": { "name": "Jens", "voice": "eleven:Brian" }
     },
     "lines": [
       { "id": "d1", "speaker": "A", "de": "Herr Petersen, wo ist der Schichtplan?", "ro": "Domnule Petersen, unde e planul turelor?", "lit": "domnul |  | unde | e | (art.) | ture-planul" },

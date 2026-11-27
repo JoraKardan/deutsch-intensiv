@@ -17,8 +17,8 @@
     "title": "Der Wocheneinkauf",
     "situation": "Sâmbătă dimineața, la supermarket. Radu are lista, Valy împinge căruciorul.",
     "speakers": {
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "V", "de": "So, was brauchen wir? Hast du die Liste?", "ro": "Deci, de ce avem nevoie? Ai lista?", "lit": "deci | ce | avem nevoie | noi | ai | tu | (art.) | lista" },

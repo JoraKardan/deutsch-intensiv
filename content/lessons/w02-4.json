@@ -17,8 +17,8 @@
     "title": "Nach der Schicht",
     "situation": "După tură, la stația de autobuz. Ole vede tricoul lui Radu cu o trupă de metal.",
     "speakers": {
-      "O": { "name": "Ole", "voice": "de-DE-KasperNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "O": { "name": "Ole", "voice": "eleven:Finn" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "O", "de": "Hey Radu, cooles T-Shirt! Hörst du gern Metal?", "ro": "Hei, Radu, mișto tricou! Îți place să asculți metal?", "lit": "hei |  | mișto | tricou | asculți | tu | cu plăcere | metal" },

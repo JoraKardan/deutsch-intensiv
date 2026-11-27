@@ -17,9 +17,9 @@
     "title": "Der Weg zum Hafen",
     "situation": "Vineri, ora 11:30. Radu și Valy merg spre port, unde se întâlnesc cu Kasia și Ole la un chioșc. Nu știu drumul și întreabă o trecătoare.",
     "speakers": {
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" },
-      "P": { "name": "Passantin", "voice": "de-DE-ElkeNeural" }
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" },
+      "P": { "name": "Passantin", "voice": "eleven:Adeline" }
     },
     "lines": [
       { "id": "d1", "speaker": "V", "de": "Radu, wo sind wir? Ich sehe den Hafen nicht.", "ro": "Radu, unde suntem? Nu văd portul.", "lit": " | unde | suntem | noi | eu | văd | (art.) | portul | nu" },

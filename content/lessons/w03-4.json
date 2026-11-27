@@ -17,9 +17,9 @@
     "title": "Die Nachbarin von oben",
     "situation": "Joi, ora zece dimineața. Sună la ușă doamna Jensen, vecina de la etajul de sus.",
     "speakers": {
-      "J": { "name": "Frau Jensen", "voice": "de-DE-GiselaNeural" },
-      "V": { "name": "Valy", "voice": "de-DE-AmalaNeural" },
-      "A": { "name": "Radu", "voice": "de-DE-ConradNeural" }
+      "J": { "name": "Frau Jensen", "voice": "eleven:Koraly" },
+      "V": { "name": "Valy", "voice": "eleven:Bella" },
+      "A": { "name": "Radu", "voice": "eleven:Tom" }
     },
     "lines": [
       { "id": "d1", "speaker": "J", "de": "Guten Morgen! Ich bin Frau Jensen, Ihre Nachbarin von oben.", "ro": "Bună dimineața! Sunt doamna Jensen, vecina dumneavoastră de sus.", "lit": "bună | dimineața | eu | sunt | doamna |  | a dvs. | vecină | de | sus" },
