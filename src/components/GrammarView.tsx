@@ -4,6 +4,7 @@ import { rich } from '../lib/text'
 import { play, playSequence } from '../lib/audio'
 import { tableAudio, type TableClip } from '../lib/tableAudio'
 import { Say } from './Say'
+import { Interlinear } from './Interlinear'
 import { t } from '../lib/i18n'
 
 export function GrammarView({ lesson }: { lesson: Lesson }) {
@@ -71,7 +72,7 @@ export function GrammarView({ lesson }: { lesson: Lesson }) {
         {g.examples.map((e, i) => (
           <li key={i}>
             <Say lessonId={lesson.id} id={`g${i + 1}`} text={e.de.replaceAll('**', '')} className="de">
-              {rich(e.de)}
+              <Interlinear de={e.de} lessonId={lesson.id} id={`g${i + 1}`} className="" />
             </Say>
             <div className="muted small">{e.ro}</div>
           </li>

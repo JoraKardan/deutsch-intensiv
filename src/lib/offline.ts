@@ -5,6 +5,8 @@ import { audioUrl } from './audio'
 import type { Lesson } from './types'
 import { lessonTableClips } from './tableAudio'
 import { essentials, ESSENTIALS_ID } from './essentials'
+import { WORDS_UNIT } from './wordAudio'
+import wordAudioKeys from '../../content/word-audio.json'
 
 const AUDIO_CACHE = 'audio-v6' // același nume ca în public/sw.js
 
@@ -33,6 +35,7 @@ export function allAudioUrls(): string[] {
     .filter((l) => lessons[l.id])
     .flatMap((l) => lessonAudioIds(lessons[l.id]).map((id) => new URL(audioUrl(l.id, id), location.href).pathname))
     .concat(essentials.flatMap((s) => s.items).map((x) => new URL(audioUrl(ESSENTIALS_ID, x.id), location.href).pathname))
+    .concat(wordAudioKeys.map((k) => new URL(audioUrl(WORDS_UNIT, k), location.href).pathname))
 }
 
 export const offlineSupported = () => 'caches' in window && 'serviceWorker' in navigator && import.meta.env.PROD

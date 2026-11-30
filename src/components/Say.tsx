@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { play } from '../lib/audio'
 import { t } from '../lib/i18n'
+import { Interlinear } from './Interlinear'
 
 interface Props {
   lessonId: string
@@ -14,7 +15,10 @@ interface Props {
   active?: boolean
 }
 
-/** Textul german ca buton de redare. */
+/**
+ * Textul german ca buton de redare: un click oriunde (sau pe ▶) redă fraza întreagă.
+ * Dacă cuvintele au timpi (content/words/), un click pe un cuvânt redă doar cuvântul.
+ */
 export function Say({ lessonId, id, text, children, className = '', active }: Props) {
   const [playing, setPlaying] = useState(false)
   const alive = useRef(true)
@@ -25,20 +29,29 @@ export function Say({ lessonId, id, text, children, className = '', active }: Pr
     [],
   )
   const on = playing || active
+  const playAll = () => {
+    setPlaying(true)
+    play(lessonId, id, text).then(() => alive.current && setPlaying(false))
+  }
+  // <span role="button">, nu <button>: în interior sunt cuvintele, care sunt și ele clicabile
   return (
-    <button
-      type="button"
+    <span
+      role="button"
+      tabIndex={0}
       className={`say ${on ? 'playing' : ''} ${className}`}
-      onClick={() => {
-        setPlaying(true)
-        play(lessonId, id, text).then(() => alive.current && setPlaying(false))
+      onClick={playAll}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          playAll()
+        }
       }}
     >
       <span className="say-icon" aria-hidden="true">
         ▶
       </span>
-      <span className="say-text">{children ?? text}</span>
-    </button>
+      <span className="say-text">{children ?? <Interlinear de={text} lessonId={lessonId} id={id} className="" />}</span>
+    </span>
   )
 }
 

@@ -10,3 +10,6 @@ claude-project/despre-mine.md
 
 # chei API (Azure Speech)
 .env
+
+# mediul Python pentru alinierea cuvintelor (tools/align-words.py)
+tools/.venv/

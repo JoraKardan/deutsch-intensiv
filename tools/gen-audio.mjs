@@ -7,7 +7,8 @@
 // Rezultatul trece prin `afconvert` → .m4a (AAC 64 kbps).
 //
 //   npm run audio                 → toate lecțiile (sare peste fișierele deja generate)
-//   npm run audio -- w01-1 w01-2  → doar lecțiile date (sau `essentials` pentru pagina Esențiale)
+//   npm run audio -- w01-1 w01-2  → doar lecțiile date (sau `essentials` pentru pagina Esențiale,
+//                                   `words` pentru cuvintele cu audio separat, vezi src/lib/wordAudio.ts)
 //   npm run audio -- --force      → regenerează tot
 //   npm run audio -- --dry        → doar arată ce s-ar genera și costul aproximativ ElevenLabs
 //
@@ -19,15 +20,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
-import { lessonTableClips } from '../src/lib/tableAudio.ts'
 import { ELEVEN_VOICES, ELEVEN_SETTINGS } from './eleven-voices.mjs'
+import { DEFAULT_VOICE, units } from './audio-items.mjs'
+import { WORDS_UNIT } from '../src/lib/wordAudio.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const LESSONS = join(ROOT, 'content', 'lessons')
 const OUT = join(ROOT, 'public', 'audio')
 
 const RATE_NORMAL = 165 // cuvinte/minut (vocea implicită ~185)
-const DEFAULT_VOICE = 'eleven:Jane'
 
 if (existsSync(join(ROOT, '.env'))) process.loadEnvFile(join(ROOT, '.env'))
 const AZ_KEY = process.env.AZURE_SPEECH_KEY
@@ -68,21 +68,6 @@ function resolveVoice(v) {
   return alt
 }
 const warned = new Set()
-
-const clean = (s) => s.replaceAll('**', '').replace(/\s+/g, ' ').trim()
-
-function items(lesson) {
-  const list = []
-  for (const l of lesson.dialog.lines) {
-    const sp = lesson.dialog.speakers[l.speaker]
-    list.push({ id: l.id, text: l.de, voice: sp?.voice ?? DEFAULT_VOICE })
-  }
-  for (const p of lesson.phrases) list.push({ id: p.id, text: p.de, voice: DEFAULT_VOICE })
-  for (const p of lesson.pronunciation?.items ?? []) list.push({ id: p.id, text: p.de, voice: DEFAULT_VOICE })
-  lesson.grammar.examples.forEach((e, i) => list.push({ id: `g${i + 1}`, text: e.de, voice: DEFAULT_VOICE }))
-  for (const c of lessonTableClips(lesson)) list.push({ ...c, voice: DEFAULT_VOICE })
-  return list.map((x) => ({ ...x, text: clean(x.text) }))
-}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -179,17 +164,6 @@ async function synth(text, voice, rate, file) {
   rmSync(tmp, { force: true })
 }
 
-// Unitățile audio: fiecare lecție + pagina „Esențiale” (content/essentials.json → public/audio/essentials/).
-const units = readdirSync(LESSONS)
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(readFileSync(join(LESSONS, f), 'utf8')))
-  .map((lesson) => ({ id: lesson.id, list: items(lesson) }))
-const essentials = JSON.parse(readFileSync(join(ROOT, 'content', 'essentials.json'), 'utf8'))
-units.push({
-  id: 'essentials',
-  list: essentials.sections.flatMap((s) => s.items).map((x) => ({ id: x.id, text: clean(x.de), voice: DEFAULT_VOICE })),
-})
-
 let made = 0
 const dryTotal = { clips: 0, rub: 0, chars: 0 }
 let skipped = 0
@@ -237,6 +211,12 @@ for (const unit of units) {
   await Promise.all([run(eleven), run(eleven), run(rest)])
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 1))
   process.stdout.write(` ${list.length} fragmente\n`)
+}
+// Lista cuvintelor cu audio separat, pentru aplicație (src/lib/wordAudio.ts): doar cele generate deja.
+if (!dry) {
+  const wm = join(OUT, WORDS_UNIT, 'manifest.json')
+  const keys = existsSync(wm) ? Object.keys(JSON.parse(readFileSync(wm, 'utf8'))).filter((k) => existsSync(join(OUT, WORDS_UNIT, `${k}.m4a`))) : []
+  writeFileSync(join(ROOT, 'content', 'word-audio.json'), JSON.stringify(keys.sort()) + '\n')
 }
 if (dry) console.log(`Total: ${dryTotal.clips} fragmente, ${dryTotal.chars} caractere, ~${dryTotal.rub} ₽ (estimare: ~1 ₽ la 60 de caractere, min. 1 ₽).`)
 else console.log(`Gata: ${made} fișiere noi, ${skipped} existente.`)

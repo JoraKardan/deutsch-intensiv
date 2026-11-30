@@ -100,7 +100,7 @@ const ro = {
   },
   dialog: {
     steps:
-      '**Pași:** ① Ascultă de 2 ori fără text (▶ jos): ce ai înțeles? ② Pornește „Text” și ascultă din nou. ③ La replicile grele, uită-te la mot-à-mot (ordinea cuvintelor). ④ Atinge o replică s-o auzi din nou, sau 🐢 ca s-o auzi rar.',
+      '**Pași:** ① Ascultă de 2 ori fără text (▶ jos): ce ai înțeles? ② Pornește „Text” și ascultă din nou. ③ La replicile grele, uită-te la mot-à-mot (ordinea cuvintelor). ④ ▶ redă replica din nou, 🐢 o redă rar. Atinge un cuvânt ca să auzi doar cuvântul (și traducerea lui).',
     playAll: '▶ Ascultă tot',
     allSlow: '🐢 Tot, rar',
     stop: '⏹ Stop',
@@ -415,7 +415,7 @@ const ru: Dict = {
   },
   dialog: {
     steps:
-      '**Шаги:** ① Послушай 2 раза без текста (▶ внизу): что ты понял? ② Включи «Текст» и послушай ещё раз. ③ На трудных репликах посмотри дословный перевод (порядок слов). ④ Нажми на реплику, чтобы услышать её снова, или на 🐢 — медленно.',
+      '**Шаги:** ① Послушай 2 раза без текста (▶ внизу): что ты понял? ② Включи «Текст» и послушай ещё раз. ③ На трудных репликах посмотри дословный перевод (порядок слов). ④ ▶ повторяет реплику, 🐢 — медленно. Нажми на слово, чтобы услышать только его (и перевод).',
     playAll: '▶ Слушать всё',
     allSlow: '🐢 Всё медленно',
     stop: '⏹ Стоп',

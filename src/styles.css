@@ -857,6 +857,40 @@ ul.checks li::before {
 .phrase .de {
   font-size: 1.05rem;
 }
+/* cuvintele clicabile (redă doar cuvântul) și balonul cu glosa */
+.tw {
+  position: relative;
+  border-radius: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tw:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.tw.on {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.word-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.word-tip.right {
+  left: auto;
+  right: 0;
+}
 /* traducerea mot-à-mot: glosa sub fiecare cuvânt */
 .interlinear {
   display: flex;
@@ -1163,7 +1197,7 @@ button.cell-play.playing {
 }
 
 /* ---------- audio „click pe text” ---------- */
-button.say {
+span.say {
   all: unset;
   display: inline-flex;
   align-items: baseline;
@@ -1173,7 +1207,7 @@ button.say {
   text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
-button.say:focus-visible {
+span.say:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1184,14 +1218,14 @@ button.say:focus-visible {
   flex-shrink: 0;
   transform: translateY(-0.1em);
 }
-button.say:hover .say-icon,
-button.say.playing .say-icon {
+span.say:hover .say-icon,
+span.say.playing .say-icon {
   opacity: 1;
 }
-button.say.playing {
+span.say.playing {
   color: var(--accent);
 }
-button.say.block {
+span.say.block {
   display: flex;
   width: 100%;
 }

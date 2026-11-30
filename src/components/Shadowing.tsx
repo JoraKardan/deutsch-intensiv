@@ -3,6 +3,7 @@ import type { Lesson } from '../lib/types'
 import { play, stopAll } from '../lib/audio'
 import { isSpelling, rich, speechMatch, speechSimilarity } from '../lib/text'
 import { t } from '../lib/i18n'
+import { Interlinear } from './Interlinear'
 import { recordShadow, useProgress } from '../lib/store'
 import { hasRecognition, LINE_PASS, linePassed, shadowScore } from '../lib/rules'
 
@@ -37,7 +38,7 @@ export function Shadowing({ lesson }: { lesson: Lesson }) {
         </ol>
       </div>
       {lesson.dialog.lines.map((l) => (
-        <ShadowLine key={l.id} lessonId={lesson.id} id={l.id} de={l.de} ro={l.ro} result={lp?.shadow?.[l.id]} />
+        <ShadowLine key={l.id} lessonId={lesson.id} id={l.id} de={l.de} ro={l.ro} lit={l.lit} result={lp?.shadow?.[l.id]} />
       ))}
     </div>
   )
@@ -48,12 +49,14 @@ function ShadowLine({
   id,
   de,
   ro,
+  lit,
   result,
 }: {
   lessonId: string
   id: string
   de: string
   ro: string
+  lit?: string
   result?: { best?: number; rec?: boolean }
 }) {
   const passed = linePassed(de, result)
@@ -170,7 +173,9 @@ function ShadowLine({
   return (
     <div className={`card shadow-line ${passed ? 'passed' : ''}`}>
       <div className="row between">
-        <div className="de">{de}</div>
+        <div className="de">
+          <Interlinear de={de} tapLit={lit} lessonId={lessonId} id={id} className="" />
+        </div>
         {(result?.best !== undefined || passed) && (
           <span className={`best ${passed ? 'good' : 'muted'} small`}>
             {passed ? '✓ ' : ''}

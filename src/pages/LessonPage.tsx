@@ -262,7 +262,7 @@ function DialogView({ lesson }: { lesson: Lesson }) {
               <div className="speaker">{d.speakers[l.speaker]?.name ?? l.speaker}</div>
               <Say lessonId={lesson.id} id={l.id} text={l.de} className="block" active={active === l.id}>
                 {showDe ? (
-                  <Interlinear de={l.de} lit={showLit ? l.lit : undefined} />
+                  <Interlinear de={l.de} lit={showLit ? l.lit : undefined} tapLit={l.lit} lessonId={lesson.id} id={l.id} />
                 ) : (
                   <span className="de hidden-text">{l.de.replace(/[^\s.,!?]/g, '•')}</span>
                 )}
@@ -365,7 +365,13 @@ function Phrases({ lesson }: { lesson: Lesson }) {
           <div key={p.id} className="phrase">
             <div className="grow">
               <Say lessonId={lesson.id} id={p.id} text={p.de} className="block">
-                <Interlinear de={p.de} lit={lit && (!hideRo || revealed.includes(p.id)) ? p.lit : undefined} />
+                <Interlinear
+                  de={p.de}
+                  lit={lit && (!hideRo || revealed.includes(p.id)) ? p.lit : undefined}
+                  tapLit={!hideRo || revealed.includes(p.id) ? p.lit : undefined}
+                  lessonId={lesson.id}
+                  id={p.id}
+                />
               </Say>
               {hideRo && !revealed.includes(p.id) ? (
                 <button className="link small" onClick={() => setRevealed([...revealed, p.id])}>

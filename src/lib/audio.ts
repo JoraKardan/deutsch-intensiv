@@ -5,6 +5,8 @@
 // Folosim UN SINGUR element <audio> pentru tot: Safari permite redarea automată
 // (următoarea replică dintr-o secvență) doar pe un element deja „deblocat” de un click.
 
+import { clipsFor, scheduleWord, type WordCut } from './wordCut'
+
 let player: HTMLAudioElement | null = null
 let pending: (() => void) | null = null // rezolvă promisiunea redării curente
 let req = 0 // id-ul cererii curente; evenimentele vechi sunt ignorate
@@ -55,6 +57,7 @@ export function onAudioError(cb: () => void): () => void {
 /** Oprește orice sunet și închide promisiunea redării curente. */
 function haltCurrent() {
   req++
+  stopWord()
   const p = player
   if (p && !p.paused) p.pause()
   const done = pending
@@ -147,3 +150,74 @@ export async function playSequence(
 }
 
 let lastSequence = 0
+
+// ---------- un singur cuvânt, tăiat din audio-ul frazei (timpii: src/lib/words.ts) ----------
+// Web Audio (nu elementul <audio>): taie precis la milisecundă și face un fade scurt la capete,
+// ca tăietura să nu pocnească. Fișierele decodate rămân în memorie (ultimele 30).
+
+let ctx: AudioContext | null = null
+let wordSrc: { nodes: AudioBufferSourceNode[]; done: () => void } | null = null
+const buffers = new Map<string, Promise<AudioBuffer>>()
+
+function stopWord() {
+  const w = wordSrc
+  wordSrc = null
+  if (!w) return
+  for (const n of w.nodes) {
+    n.onended = null
+    try {
+      n.stop()
+    } catch {
+      /* deja oprit */
+    }
+  }
+  w.done()
+}
+
+function getBuffer(c: AudioContext, url: string): Promise<AudioBuffer> {
+  let b = buffers.get(url)
+  if (!b) {
+    b = fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        return r.arrayBuffer()
+      })
+      .then((data) => c.decodeAudioData(data))
+    b.catch(() => buffers.delete(url))
+    buffers.set(url, b)
+    if (buffers.size > 30) buffers.delete(buffers.keys().next().value!)
+  }
+  return b
+}
+
+/** Redă un cuvânt tăiat din fragmentul `id` (vezi src/lib/wordCut.ts). Se apelează direct din click (Safari). */
+export function playWord(lessonId: string, id: string, cut: WordCut): Promise<void> {
+  seq++
+  haltCurrent()
+  const mine = req
+  if (!ctx) {
+    // iOS: fără asta, Web Audio tace când telefonul e pe silențios (elementul <audio> nu tace)
+    const nav = navigator as Navigator & { audioSession?: { type: string } }
+    if (nav.audioSession) nav.audioSession.type = 'playback'
+    ctx = new AudioContext()
+  }
+  const c = ctx
+  void c.resume()
+  return new Promise<void>((resolve) => {
+    getBuffer(c, audioUrl(lessonId, id))
+      .then((buf) => {
+        if (mine !== req) return resolve()
+        const nodes = scheduleWord(c, buf, clipsFor(cut), c.currentTime + 0.01)
+        const last = nodes[nodes.length - 1]
+        wordSrc = { nodes, done: resolve }
+        last.onended = () => {
+          if (wordSrc?.nodes === nodes) wordSrc = null
+          resolve()
+        }
+      })
+      .catch(() => {
+        if (mine === req) errorListeners.forEach((cb) => cb())
+        resolve()
+      })
+  })
+}
